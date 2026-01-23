@@ -12,7 +12,7 @@ This project scrapes baseball data, primarily wins and losses, over the course o
 - **baseball-reference.com**
 - **teamcolorcodes.com**
 
-is used to create the final plots. 
+is used to create the final plots. As a result, there is always the possibility that the code to scrape the websites stops working.
 
 The first plot shows a teams wins and their Pythagorean Winning Percentage over the course of the season. The second plot looks at how each teams' winning percent changed over the course of the season and how the associated confidence interval around the estimate shrank as more data became available.
 

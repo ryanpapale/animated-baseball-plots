@@ -10,7 +10,9 @@ teams <- read_html("https://www.baseball-reference.com/about/team_IDs.shtml") %>
 	select(Team.ID, Full.Team.Name)
 
 #Create URLs for Loop
-url <- as.list(paste0("https://www.baseball-reference.com/teams/", teams[["Team.ID"]], "/2025-schedule-scores.shtml"))
+url <- as.list(paste0("https://www.baseball-reference.com/teams/", 
+					  teams[["Team.ID"]], "/2025-schedule-scores.shtml"))
+
 names(url) <- teams[["Full.Team.Name"]]
 
 #Create List for Pages
@@ -38,8 +40,9 @@ tables <- html %>%
 		   losses = cumsum(ifelse(`W.L` == "L", 1, 0)),
 		   winperc = wins / (wins + losses), 
 		   projected = round(162 * winperc),
-		   final = ifelse(row_number() == 162, paste0("Final Record \n Wins: ", wins, ", Losses: ", 
-		   										   losses, "\n W/L Ratio: ", round(winperc, 4)), ""),
+		   final = ifelse(row_number() == 162, 
+		   			   paste0("Final Record \n Wins: ", wins, ", Losses: ", 
+		   			   	   losses, "\n W/L Ratio: ", round(winperc, 4)), ""),
 		   p = round(max(ifelse(Gm. == 162, winperc, -1)), 4),
 		   centwinperc = winperc - p,
 		   se = sqrt(p * ( 1 - p) / row_number()),
@@ -71,7 +74,8 @@ colors <- colors %>%
 	mutate(across(col1 : col5, ~str_replace_all(., "White #FFFFFF", "")),
 		   across(col1 : col5, ~str_replace_all(., "White", "")),
 		   across(col1 : col5, ~gsub(".* ", "", .)),
-		   team = ifelse(team == "Los Angeles Angels", "Los Angeles Angels of Anaheim", team),
+		   team = ifelse(team == "Los Angeles Angels", 
+		   			  "Los Angeles Angels of Anaheim", team),
 		   team = ifelse( team == "Oakland Athletics", "Athletics", team))
 
 #Merge Colors w/ Data

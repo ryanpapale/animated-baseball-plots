@@ -20,18 +20,24 @@ tables <- tables %>%
 winplots <- lapply(1 : length(tables), function(i){
 	ggplot(tables[[i]], aes(x = Gm., y = wins)) +
 		geom_line(aes(linetype = "Actual"), color = teams[["col1"]][i]) +
-		geom_segment(aes(xend = 162, yend = projected, linetype = "Projected"), color = teams[["col2"]][i]) +
-		geom_text_repel(aes(label = ifelse(Gm.< 162, paste0("Projected Wins: \n", projected),
-										   paste0("Final Wins: \n", wins)), x = Gm., y = wins), 
-						box.padding = 1, nudge_x = -.5, nudge_y = .5, color = teams[["col1"]][i]) +
+		geom_segment(aes(xend = 162, yend = projected, linetype = "Projected"), 
+					 color = teams[["col2"]][i]) +
+		geom_text_repel(aes(label = ifelse(Gm.< 162, paste0("Projected Wins: \n", 
+															projected),
+										   paste0("Final Wins: \n", wins)), 
+							x = Gm., y = wins), 
+						box.padding = 1, nudge_x = -.5, nudge_y = .5, 
+						color = teams[["col1"]][i]) +
 		transition_reveal(Gm.) +
 		theme_classic() +
 		labs(x = "Games",
 			 y = "Wins",
 			 linetype = "",
 			 title = "Number of Wins") +
-		scale_x_continuous(expand = expansion(c(0, 0)), breaks = seq.int(0, 162, by = 50)) +
-		scale_y_continuous(expand = expansion(c(0, 0)), breaks = seq.int(0, 162, by = 50)) +
+		scale_x_continuous(expand = expansion(c(0, 0)), 
+						   breaks = seq.int(0, 162, by = 50)) +
+		scale_y_continuous(expand = expansion(c(0, 0)), 
+						   breaks = seq.int(0, 162, by = 50)) +
 		theme(panel.grid.major = element_line(),
 			  legend.position = "bottom",
 			  plot.title = element_text(hjust = 0.5))
@@ -43,15 +49,20 @@ names(winplots) <- teams[["team"]]
 percplots <- lapply(1 : length(tables), function(i){
 	ggplot(tables[[i]]) +
 		geom_line (aes(x = Gm., y = centwinperc), color = teams[["col1"]][i]) +
-		geom_ribbon(aes(x = Gm., ymin = cilow, ymax = ciup, fill = "95% CI"), alpha = .3) +
+		geom_ribbon(aes(x = Gm., ymin = cilow, ymax = ciup, 
+						fill = "95% CI"), alpha = .3) +
 		transition_reveal(Gm.) +
 		theme_classic() +
 		labs(x = "Games",
 			 y = "Centered Win %",
 			 title = "Win %") +
-		scale_x_continuous(expand = expansion(c(0, 0)), breaks = seq.int(0, 162, by = 50)) +
-		scale_y_continuous(expand = expansion(c(0, 0)), breaks = seq.int(-1, 1, by = .25), limits = c(-1, 1)) +
-		scale_fill_manual(name = NULL, values = c("95% CI" = teams[["col2"]][i])) +
+		scale_x_continuous(expand = expansion(c(0, 0)), 
+						   breaks = seq.int(0, 162, by = 50)) +
+		scale_y_continuous(expand = expansion(c(0, 0)),
+						   breaks = seq.int(-1, 1, by = .25), 
+						   limits = c(-1, 1)) +
+		scale_fill_manual(name = NULL, 
+						  values = c("95% CI" = teams[["col2"]][i])) +
 		theme(panel.grid.major.y = element_line(),
 			  legend.position = "bottom",
 			  plot.title = element_text(hjust = 0.5))
@@ -61,10 +72,12 @@ names(percplots) <- teams[["team"]]
 
 #Animate Plots
 wingifs <- winplots %>%
-	lapply(animate, nframes = 162, fps = 6, end_pause = 30, height = 2.5, width = 2.5, units = "in", res = 150)
+	lapply(animate, nframes = 162, fps = 6, end_pause = 30, height = 2.5, 
+		   width = 2.5, units = "in", res = 150)
 
 percgifs <- percplots %>%
-	lapply(animate, nframes = 162, fps = 6, end_pause = 30, height = 2.5, width = 2.5, units = "in", res = 150)
+	lapply(animate, nframes = 162, fps = 6, end_pause = 30, height = 2.5, 
+		   width = 2.5, units = "in", res = 150)
 
 
 names(wingifs) <- teams[["team"]]
@@ -72,11 +85,13 @@ names(percgifs) <- teams[["team"]]
 
 #Save Plots
 lapply(1 : length(wingifs), function(i){
-	anim_save(wingifs[[i]], filename = paste0(names(wingifs[i]), ".gif"), path = "Plots/Wins")
+	anim_save(wingifs[[i]], filename = paste0(names(wingifs[i]), ".gif"), 
+			  path = "Plots/Wins")
 })
 
 lapply(1 : length(percgifs), function(i){
-	anim_save(percgifs[[i]], filename = paste0(names(percgifs[i]), ".gif"), path = "Plots/Perc")
+	anim_save(percgifs[[i]], filename = paste0(names(percgifs[i]), ".gif"), 
+			  path = "Plots/Perc")
 })
 
 #Save Colors

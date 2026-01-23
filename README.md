@@ -5,7 +5,7 @@ This project creates animated .gif plots in R for the 2025 MLB season and puts t
     <img src="./Plots/Wins/Athletics.gif" />
 </p>
 
-## Further Information
+## Details
 
 This project scrapes baseball data, primarily wins and losses, over the course of the 2025 MLB season. Data from:
 
@@ -26,3 +26,7 @@ The first plot shows a teams wins and their Pythagorean Winning Percentage over 
 2. [02Plot.R](./02Plot.R) creates the animated .gif plots.
 3. [03Shiny.R](./03Shiny.R) wraps the animated plots in a Shiny app.
 4. [Plots](./Plots) contains the plots for the Shiny app.
+
+## Further Information
+
+A detailed write-up of this project can be found here: [https://ryanpapale.github.io/mlb2025](https://ryanpapale.github.io/mlb2025).
